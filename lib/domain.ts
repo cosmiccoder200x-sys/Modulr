@@ -1,4 +1,4 @@
-// Canonical academic domain model for TKM Notes.
+// Canonical academic domain model for Modulr.
 // Single source of truth for the academic hierarchy:
 //
 //   Program → Scheme → Semester → Subject → Module → Topic

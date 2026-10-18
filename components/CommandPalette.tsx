@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { searchAll, SearchHit } from "@/lib/search";
 import { subjectUrl } from "@/lib/urls";
+import { PRODUCT_NAME } from "@/lib/branch";
 
 const TYPE_LABEL: Record<SearchHit["matchType"], string> = {
   subject: "Subject",
@@ -174,7 +175,7 @@ export default function CommandPalette() {
           <div className="border-t border-bg-border px-3 py-1.5 flex items-center gap-3 text-[10px] font-mono text-ink-faint">
             <span>↑↓ navigate</span>
             <span>↵ open</span>
-            <span className="ml-auto">TKM Notes search</span>
+            <span className="ml-auto">{PRODUCT_NAME} search</span>
           </div>
         )}
       </div>

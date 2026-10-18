@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import TypingHome from "@/components/typing/TypingHome";
+import { PRODUCT_NAME } from "@/lib/branch";
 
 export const metadata = {
-  title: "Typing Practice — TKM Notes",
+  title: `Typing Practice — ${PRODUCT_NAME}`,
   description:
     "Improve your typing while learning Computer Science. Timed tests, word drills, syllabus and learn-mode practice.",
 };

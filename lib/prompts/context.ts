@@ -1,4 +1,4 @@
-// Study Context - Deep integration with TKM Notes notes content
+// Study Context - Deep integration with Modulr notes content
 
 import { Subject, Module, ProgramId } from "@/lib/types";
 import { subjects, semesters, findSubject, subjectsForSemester, syllabusModulesFor } from "@/lib/content";

@@ -11,6 +11,7 @@ import {
   type SearchFilters,
   type SearchResult,
 } from "./SearchService";
+import { PRODUCT_NAME } from "@/lib/branch";
 
 const FILTER_OPTIONS: (ContentType | "all")[] = [
   "all",
@@ -326,7 +327,7 @@ export default function SearchResults({
             <span>↑↓ navigate</span>
             <span>↵ open</span>
             <span>{results.length} results</span>
-            <span className="ml-auto">TKM Notes search</span>
+            <span className="ml-auto">{PRODUCT_NAME} search</span>
           </div>
         )}
       </div>

@@ -1,306 +1,328 @@
-# TKM Notes
+# Modulr
 
-> An adaptive university exam-learning platform that transforms syllabus, PYQs, mastery, mistakes, and study time into personalized learning sessions.
+> **Adaptive university exam-learning platform** for TKM College of Engineering (KTU 2024 Scheme, Semesters S3–S8). Transforms official syllabus, previous-year questions (PYQs), student mastery, mistakes, and study time into personalized, high-yield learning sessions.
 
-Built for TKM College of Engineering, KTU 2024 scheme, Semesters S3–S8
+[![Next.js](https://img.shields.io/badge/Next.js-14.2.35-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5.4_(Strict)-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![Vitest](https://img.shields.io/badge/Tests-180%20Passing-brightgreen?style=flat-square&logo=vitest)](https://vitest.dev/)
+[![KTU Scheme](https://img.shields.io/badge/KTU-2024%20Scheme-orange?style=flat-square)](https://ktu.edu.in/)
+[![Static Pages](https://img.shields.io/badge/Static%20Build-1607%20Pages-informational?style=flat-square)]()
+[![Zero Backend](https://img.shields.io/badge/Architecture-100%25%20Client--Side-purple?style=flat-square)]()
 
 ---
 
-## Problem
+## The Problem
 
-Engineering students typically have all the raw material and none of the direction:
+Engineering students typically have all the raw materials and none of the direction:
 
-- a large official syllabus with little structure for revision
-- scattered notes that don't reflect exam weightage
-- previous-year questions with no clear topic mapping
-- topics they *think* they know but consistently get wrong
-- limited preparation time
+- A massive official university syllabus with no guidance on high-yield revision
+- Scattered lecture notes that don't reflect actual KTU exam mark distributions
+- Previous-year questions (PYQs) disconnected from specific syllabus topics
+- Illusions of competence: topics students *think* they know but consistently fail in exams
+- Critical time scarcity during semester internals and university finals
 
-Nobody tells them what to study **next**. They guess, or they re-read everything, or they
-avoid the weak modules entirely. TKM Notes replaces that guesswork with a decision engine
-that reads their syllabus, PYQs, mastery, mistakes, and revision state, and returns one
-recommended action with a stated reason.
+Nobody tells students what to study **next**. They guess, passively re-read familiar material, or avoid their weakest modules entirely. 
+
+**Modulr replaces that guesswork with a deterministic decision engine.** It evaluates the student's syllabus coverage, mapped PYQs, current mastery level, unresolved mistakes, and spaced revision schedule to recommend exactly **one single action** with a transparent pedagogical reason.
+
+---
 
 ## Core Learning Loop
 
+The engine implements an active, evidence-driven learning loop:
+
 ```text
-ASSESS
-   ↓
-PRIORITIZE
-   ↓
-LEARN
-   ↓
-RECALL
-   ↓
-PRACTICE / PYQ
-   ↓
-CHECK
-   ↓
-FIX
-   ↓
-UPDATE MASTERY
-   ↓
-RECOMMEND NEXT ACTION
+                 ┌─────────────────────────────────┐
+                 │       ACADEMIC SYLLABUS         │
+                 │   (KTU 2024 Scheme S3–S8)       │
+                 └────────────────┬────────────────┘
+                                  │
+                                  ▼
+┌──────────────┐          ┌──────────────┐          ┌─────────────────────┐
+│ EXAM PYQS    │ ───────► │   DECISION   │ ◄─────── │   LEARNING STATE    │
+│ (Topic Mapped)          │    ENGINE    │          │ (0–6 Mastery / Fix) │
+└──────────────┘          └───────┬──────┘          └─────────────────────┘
+                                  │
+                   One Defensible Next Action
+                                  │
+         ┌────────────┬───────────┼───────────┬────────────┐
+         ▼            ▼           ▼           ▼            ▼
+     [ TEACH ]   [ RECALL ]  [ PRACTICE ]  [ FIX ]     [ EXAM ]
+     Zero-to-Pro    Spaced      PYQ Drill   Mistake    Day-Before
+     Foundation   Revision                  Repair    Attack Mode
+         │            │           │           │            │
+         └────────────┴───────────┼───────────┴────────────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │  TIMED STUDY PLAN   │
+                       │ (15 / 30 / 45 / 60) │
+                       └──────────┬──────────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ CONTEXTUAL PROMPT   │
+                       │  + 1-Click Launch   │
+                       │ (ChatGPT/Claude/Gem)│
+                       └──────────┬──────────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │  EVALUATED EVIDENCE │
+                       │ (Strong / Partial / │
+                       │     Struggled)      │
+                       └──────────┬──────────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │   MASTERY UPDATE    │
+                       │    (0–6 Integer)    │
+                       └─────────────────────┘
 ```
 
-The loop is closed: every session ends in recorded evidence, evidence updates mastery, and
-mastery drives the next recommendation.
+The loop is closed: every study session ends in concrete recorded evidence. Evidence drives mastery, and mastery updates the next recommendation.
 
-## How It Works
+---
 
-1. **Syllabus provides the academic structure.** The official KTU syllabus is imported into a
-   versioned store. Modules and topics are the unit of study, and the syllabus is the source
-   of truth — not notes, not prompts.
-2. **PYQs provide exam relevance.** Questions map to topics, so a topic's priority reflects how
-   often it has actually been asked rather than how interesting it reads.
-3. **Learning State tracks the student.** Per topic: mastery (0–6), exposure, last studied, and
-   revision-due timestamps. Per subject: open mistakes and a bounded session log.
-4. **Decision Engine selects the next action.** `decideNextAction()` is a pure, deterministic
-   function. It resolves open mistakes to `FIX`, due revisions to `RECALL`, weak-but-started
-   topics to `PRACTICE`, unstarted topics to `TEACH`, and falls back to `EXAM` when a subject is
-   broadly assessed. It returns the task, the topic, and a human-readable reason.
-5. **Session Planner converts the action into a time-boxed session.** `planSession()` distributes
-   the chosen duration across task-specific steps that sum exactly to the budget.
-6. **Prompt Engine creates contextual study instructions.** The task, topic, syllabus titles,
-   topic states, mistakes, and mapped PYQs are assembled into a structured prompt. `TEACH` uses
-   the Zero→Pro teaching chain; `EXAM` uses the high-yield exam pack.
-7. **Evidence updates mastery.** The student records how the session went. Only that outcome
-   writes evidence — never opening a lesson or starting a session.
-8. **The next recommendation is recalculated** from the updated state.
+## Key Features & Capabilities
 
-## Key Engineering Features
+### 1. Deterministic Decision Engine (`decideNextAction`)
+- **Pure Function**: Given the same academic state, it yields the exact same recommendation. No hidden clock dependencies, no stochastic drift, and no random suggestions.
+- **Five Specialized Task Types**:
+  - `TEACH` – Structural concept introduction using the **Zero-to-Pro** teaching chain for unstudied topics.
+  - `RECALL` – Active spaced retrieval for concepts whose memory half-life has elapsed.
+  - `PRACTICE` – Targeted PYQ applications for concepts started but not yet solidified.
+  - `FIX` – High-priority diagnostic sessions specifically targeting recorded student mistakes.
+  - `EXAM` – High-yield university exam attack plan when a subject is broadly assessed.
+- **Transparent Reasoning**: Every recommendation explicitly tells the student *why* it was chosen (e.g., *"You made 2 mistakes in Module 2 that require fixing before moving forward"*).
 
-- **Versioned syllabus system** — official, user-pasted, and user-edited versions with an
-  explicit active version; a paste never silently replaces the canonical official syllabus.
-- **Program-scoped academic identity** — course codes are *not* globally unique (`24CSP304` exists
-  in two programmes), so identity is always `(programId, subjectCode)` via namespaced stable ids.
-- **Deterministic recommendation engine** — same state in, same recommendation out. No
-  randomness, no clock dependence, no hidden heuristics; every recommendation carries its reason.
-- **Mastery model 0–6** — evidence-weighted, with deliberately small deltas so no single
-  interaction can jump a topic to "mastered".
-- **Mistake tracking** — open mistakes outrank all other signals until a `FIX` session resolves them.
-- **Revision scheduling** — topics carry a revision-due timestamp that routes to `RECALL`.
-- **PYQ mapping** — questions map to topics via significant-token overlap (a link requires at
-  least two shared non-stopword tokens), and actual questions stay distinguishable from
-  PYQ-based variations and new practice material. Mapped counts feed topic priority.
-- **Session planning** — deterministic minute allocation per task shape, summing exactly to budget.
-- **Contextual prompt generation** — provider-agnostic structured prompts assembled from real state.
-- **localStorage persistence** — no backend, no account, no network calls at runtime.
-- **TypeScript domain model** — strict mode, shared ID helpers, no `any` in domain code.
-- **Automated tests** — 159 tests across 14 Vitest suites covering identity, syllabus, decision, mastery, sessions, prompts, and data integrity.
+### 2. Day-Before Exam Attack Mode
+Integrated directly into every subject page for high-stakes, time-constrained revision:
+- **5 Adaptive Time Brackets**:
+  - **< 1 Hour**: Ultra-high-yield recall only (critical definitions, core formulas, must-know traps).
+  - **1–3 Hours**: Essential concepts + top recurring KTU question patterns + scoring edge cases.
+  - **3–6 Hours**: High-yield syllabus roadmap + prioritized PYQ drill + targeted weak module repair.
+  - **6–10 Hours**: Comprehensive high-yield attack plan + exam-format practice + concept reconstruction.
+  - **10+ Hours**: Deep high-yield mastery + full simulated mock test + final memory consolidation.
+- **Priority Scoring Engine**: Classifies modules into **Tier A** (Must-Pass High Yield), **Tier B** (Core Standard), and **Tier C** (Buffer/Niche) based on formula density, exam focus weightage, definition density, and mapped PYQ volume.
 
-## Architecture
+### 3. Interactive Live Study Timer & 1-Click AI Launchers
+- **Built-in Session Timer**: Active-phase countdown timer with visual pulsing status, pause/resume controls, and completion sound alerts.
+- **1-Click External AI Launchers**:
+  - **ChatGPT**: Direct launch via `https://chatgpt.com/?q=...` with pre-filled prompt.
+  - **Claude**: Direct launch via `https://claude.ai/new?q=...` with pre-filled prompt.
+  - **Gemini**: Automated clipboard copy with instant link to `https://gemini.google.com/app`.
+- **Popup-Safe Navigation**: Uses native anchor navigation to prevent browser popup blockers from interrupting the study flow.
+
+### 4. Learn CS Catalog & High-Yield Pedagogical Standard
+A curated library of 30 core computer science disciplines and 200+ topics, engineered around a 9-stage pedagogical pipeline:
+```text
+MAP → PRIORITIZE → LEARN → APPLY → RECALL → CHECK → REPAIR → CONNECT → MASTER
+```
+- **Experience Tiers**: Beginner (mental models, zero jargon), Intermediate (high-yield per minute, core implementations), and Advanced (systems intuition, architectural tradeoffs, edge cases).
+- **Targeted Goals**: Concept Understanding, University Exams, Technical Interviews, Problem Solving (DSA), and Real-World Projects.
+- **Pedagogical Styles**: Simple Intuition, Socratic Dialogue, Question → Discovery, Visual/Spatial ASCII Models, Code-First Tracing, and Rigorous Theory-First.
+
+### 5. External AI Handoff & Academic Honesty Protocol
+Modulr intentionally runs **no proprietary server-side LLMs**. Instead, it generates context-rich, provider-agnostic study prompts for students to use with their favorite frontier models:
+- **Zero API Costs & Zero Keys**: Students don't need API subscriptions, tokens, or configuration.
+- **100% Inspectable Prompts**: Students see and control the exact academic instructions given to the AI.
+- **Official Syllabus Verification Instruction**: Prompts mandate that the external AI verify facts against official TKM College of Engineering records (`https://tkmce.ac.in/`) when uncertain.
+- **PYQ Honesty Directive**: Prevents AI hallucinations by strictly distinguishing verified KTU previous-year questions from synthesized practice questions.
+
+### 6. Rigorous 0–6 Mastery Model
+Mastery is an integer scale from 0 to 6 that is deliberately conservative and difficult to move:
+- **Opening a lesson awards 0 mastery.** It records exposure only; mastery remains `null`.
+- **Reading a note does not equal mastery.** `TEACH` sessions register exposure, not verified proof.
+- **Evidence drives mastery:**
+  - `strong` outcome (correct without hints) → increments mastery.
+  - `partial` outcome (needed prompting or partial recall) → minor adjustment.
+  - `struggled` outcome (fundamental confusion) → decreases score and schedules a `FIX` session.
+- **Different evidence weights**: Active recall and verified PYQ success move mastery significantly faster than simple self-assessment checks.
+- **Honest Unassessed State**: Displayed as `0% (Unassessed)` — not failed.
+
+### 7. Program-Scoped Academic Domain Model
+- Course codes are not globally unique in the KTU 2024 scheme (e.g., `24CSP304` is Algorithms in CSE, but Data Structures & Algorithms in CSE [AI]).
+- Academic identity is strictly program-scoped: `(programId, subjectCode)` with stable namespaced identifiers across all routes, storage, and cross-links.
+
+---
+
+## Academic Coverage (KTU 2024 Scheme)
+
+Full curriculum representation across **259 subjects** spanning Semesters S3 through S8:
+
+| Program | Stream Name | Subjects | Route Slug |
+|---|---|---|---|
+| **CS** | Computer Science & Engineering | **108** | `/syllabus/cse` |
+| **CS_AI** | Computer Science & Engineering (Artificial Intelligence) | **113** | `/syllabus/cse-ai` |
+| **ER** | Electrical & Computer Engineering | **38** | `/syllabus/er` |
+| **Total** | **KTU 2024 Scheme (S3–S8)** | **259** | |
+
+---
+
+## Architecture & Data Flow
 
 ```mermaid
 flowchart TD
-    A[University / User Syllabus] --> B[Syllabus Parser]
-    B --> C[Modules & Topics]
+    subgraph DataLayer [Data Layer - Build-time Static]
+        A[Official KTU Syllabus] --> B[Syllabus Parser]
+        B --> C[Curriculum Registry]
+        D[PYQ Repository] --> E[Token Overlap Matcher]
+        E --> F[Mapped PYQs]
+    end
 
-    C --> D[PYQ Mapping]
-    C --> E[Learning State]
+    subgraph StateLayer [Client-Side State - localStorage]
+        G[Topic Mastery 0-6]
+        H[Open Mistakes Ledger]
+        I[Revision-Due Timestamps]
+        J[Session History]
+    end
 
-    D --> F[Decision Engine]
-    E --> F
+    subgraph Engine [Core Engines]
+        C --> K[Decision Engine]
+        F --> K
+        G --> K
+        H --> K
+        I --> K
+        K --> L{Recommended Action}
+        L -->|Unstarted| M[TEACH]
+        L -->|Due| N[RECALL]
+        L -->|Weak| O[PRACTICE]
+        L -->|Mistake| P[FIX]
+        L -->|Assessed| Q[EXAM]
+        
+        L --> R[Session Planner]
+        R --> S[Contextual Prompt Engine]
+    end
 
-    F --> G[Recommended Action]
+    subgraph Execution [Active Study Execution]
+        S --> T[1-Click AI Launchers]
+        T --> U[ChatGPT / Claude / Gemini]
+        R --> V[Live Study Timer]
+        U --> W[Study & Self-Evaluation]
+        V --> W
+        W --> X[Session Evidence Logger]
+    end
 
-    G --> H[TEACH]
-    G --> I[RECALL]
-    G --> J[PRACTICE]
-    G --> K[EXAM]
-    G --> L[FIX]
-
-    H --> M[Learning Session]
-    I --> M
-    J --> M
-    K --> M
-    L --> M
-
-    M --> N[Session Evidence]
-    N --> O[Mastery Update]
-
-    O --> E
-    E --> F
+    X --> G
+    X --> H
+    X --> I
+    X --> J
 ```
 
-**Layered view:**
+### Layered Codebase Structure
 
 ```text
-UI (app/, components/subject/)
-        ↓
-Learning Engine (lib/learning/)      decision · session · mastery
-        ↓
-Decision Engine (lib/learning/decision.ts)
-        ↓
-Learning State (lib/learning/state.ts)          localStorage
-        ↓
-Syllabus (lib/syllabus/) · PYQs (lib/pyqs.ts) · Notes (lib/notes/)
-        ↓
-Prompt Engine (lib/learning/prompts/)
+UI Layer               app/ (App Router), components/subject/, components/navigation/
+      │
+Learning Engine        lib/learning/ (decision.ts, session.ts, mastery.ts, state.ts)
+      │
+Prompt Engine          lib/learning/prompts/, lib/prompts/dayBeforeExam.ts, lib/learn-cs/ai.ts
+      │
+Academic Data          lib/syllabusData.ts, lib/content.ts, lib/pyqs.ts, lib/notes/
+      │
+Domain Foundations     lib/domain.ts, lib/types.ts, lib/urls.ts
 ```
 
-Full detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-
-### Session lifecycle
-
-```text
-Continue Learning  →  (no session created)
-   ↓
-Session Overview   →  (no session created)
-   ↓
-Start Session      →  startSession() — exactly one record
-   ↓
-Active Session     →  contextual prompt generated
-   ↓
-Optional Study with AI → copy prompt, open ChatGPT / Gemini / Claude (same session)
-   ↓
-Finish Session     →  completes that same record; records evidence
-   ↓
-Mastery updated + next recommendation shown
-```
-
-`startSession()` is idempotent per plan id and `finishSession()` completes the existing record
-rather than appending a second one, so refreshes and double-clicks cannot duplicate records.
-Opening an external AI assistant does not start or finish a session.
-
-## Mastery Model
-
-Mastery is a 0–6 integer, and it is deliberately hard to move.
-
-- **Opening a topic does not create mastery.** It marks exposure only; mastery stays `null`.
-- **Reading a lesson does not imply mastery.** `TEACH` sessions record exposure, not proof.
-- **Starting a session awards nothing.** No evidence, no mastery change.
-- **Evidence drives mastery.** Recall, practice, PYQ, and self-check results move the number.
-- Outcomes map to evidence: `strong` → correct, `partial` → partial, `struggled` → incorrect.
-- Different evidence kinds move mastery by different amounts — recall and PYQ move it fastest,
-  self-check slower — so repeated exposure alone cannot reach the top of the scale.
-
-Unassessed is a real state and is displayed as such. "0%" means genuinely unassessed, not failed.
-
-## External AI Study
-
-TKM Notes generates context-aware study prompts and can hand them off to external AI assistants.
-It does **not** currently run its own LLM.
-
-```text
-TKM Notes
-→ contextual prompt
-→ copy prompt
-→ external AI (ChatGPT, Gemini, or Claude)
-→ study
-→ return to TKM Notes
-→ finish session
-→ evidence
-→ mastery
-```
-
-Choose **Open ChatGPT**, **Open Gemini**, or **Open Claude** in an active session. The prompt is
-copied to the clipboard and the official site opens in a new tab. Paste the prompt into that chat
-to begin. TKM Notes does not insert the prompt into the external conversation.
-
-If clipboard access fails, the assistant still opens; copy the prompt from the session page.
-
-When syllabus information is uncertain, generated prompts instruct the external AI to verify
-against official TKM College of Engineering sources (`https://tkmce.ac.in/`) when web access is
-available. Prompts do **not** tell the assistant to search that site before every answer.
-
-This is a deliberate architectural choice, not a missing feature:
-
-- no API keys, no per-request cost, no vendor lock-in
-- the prompt is fully inspectable and editable before use
-- the product makes no claim to generate AI answers itself
-- the learning loop stays intact: evidence still comes from the student's own performance
-
-`/prompt-lab` remains available as an advanced, manual tool for building custom prompts outside
-the recommended flow.
+---
 
 ## Tech Stack
 
-| Layer | Choice |
-|---|---|
-| Framework | Next.js `14.2.35` (App Router, static generation) |
-| UI | React `^18.3.1` |
-| Language | TypeScript `^5.5.4` (strict) |
-| Styling | Tailwind CSS `^3.4.7` + CSS-variable design tokens |
-| Tests | Vitest `^2.1.9` |
-| Linting | ESLint `^8.57.1` + `eslint-config-next` `^14.2.35` |
-| State | React state + `localStorage` (no Redux/Zustand) |
-| Data | Static typed `.ts` files (no DB, no runtime API) |
-| Deploy | GitHub → Vercel |
+| Component | Technology | Version | Purpose |
+|---|---|---|---|
+| **Framework** | Next.js (App Router) | `14.2.35` | Static Site Generation (1607 pre-rendered HTML pages) |
+| **UI Library** | React | `^18.3.1` | Component composition and reactive state |
+| **Language** | TypeScript | `^5.5.4` | Strict typing, shared domain models, zero `any` |
+| **Styling** | Tailwind CSS | `^3.4.7` | Utility styling with semantic CSS variable design tokens |
+| **Testing** | Vitest | `^2.1.9` | 180 unit, integration, and idempotency tests across 16 suites |
+| **Linting** | ESLint | `^8.57.1` | Code standards via `eslint-config-next` |
+| **Persistence** | Browser `localStorage` | Native | 100% private client-side storage (no tracking, no DB) |
+| **Deployment** | Vercel / GitHub Pages | CI/CD | Static global edge deployment |
 
-## Testing
+---
 
-```bash
-npm test                 # Vitest — 159 tests across 14 suites
-npm run lint             # ESLint via next lint
-npx tsc --noEmit         # TypeScript strict type check
-npm run build            # Production build (1607 static pages)
-```
+## Verification & Testing
 
-Additional data-integrity validators:
+Every commit and pull request must satisfy rigorous static verification:
 
 ```bash
-npm run validate:content     # Content counts, collisions, registry checks
-npm run validate:syllabus    # Syllabus + Learn CS integrity (exit 0 = all pass)
-npm run import:syllabus      # Regenerate lib/syllabusData.ts (idempotent)
+npm test                 # Vitest: runs all 180 tests across 16 test files
+npm run lint             # ESLint: checks Next.js and React best practices
+npx tsc --noEmit         # TypeScript: verifies strict type safety across all files
+npm run build            # Production build: verifies SSG for all 1607 static pages
 ```
 
-The syllabus importer is idempotent by design: two consecutive runs produce byte-identical
-output, and a test asserts this so a regeneration can never silently drift.
+### Data Integrity & Importer Scripts
 
-## Screenshots
+```bash
+npm run validate:content # Validates subject registries, branch isolation, and note counts
+npm run validate:syllabus# Validates syllabus structures, prerequisite DAGs, and cross-links
+npm run import:syllabus  # Regenerates lib/syllabusData.ts (strictly idempotent)
+```
 
-> **TODO — not yet committed.** The following are the highest-value captures for a recruiter:
->
-> 1. Subject page showing the **Continue Learning** card with recommendation + reason
-> 2. `/learn` session overview with the time-boxed plan
-> 3. Active session with the generated prompt and copy button
-> 4. Post-session evidence screen showing mastery change and the next recommendation
-> 5. Syllabus manager showing official vs user-pasted versions
+> **Note on Importer Idempotency**: Running `npm run import:syllabus` twice consecutively produces byte-identical output. A dedicated Vitest test (`tests/import-idempotent.test.ts`) asserts this to prevent silent data regressions.
+
+---
+
+## Project Structure & Routes
+
+```text
+TKM-notes/
+├── app/
+│   ├── page.tsx                    # Landing & Quick Navigation
+│   ├── syllabus/                   # Browse by Program (CSE, CSE-AI, ER) & Semester
+│   │   └── [program]/[semester]/[subject]/ # Subject view & Day-Before Exam Mode
+│   ├── ai-study/                   # AI-guided study session hub
+│   ├── learn-cs/                   # 30-subject Computer Science curriculum & roadmap
+│   ├── revision/                   # Night-before exam revision assistant
+│   ├── planner/                    # Semester exam planner & timetable tracker
+│   ├── pyqs/                       # Previous year question browser & topic filter
+│   └── prompt-lab/                 # Advanced prompt configuration workbench
+├── components/
+│   ├── subject/                    # LearnSession, DayBeforeExamCard, ExternalAiHandoff
+│   ├── prompt-lab/                 # Prompt builder and template customizer
+│   └── navigation/                 # AppHeader, SubjectTabs, Breadcrumbs
+├── lib/
+│   ├── learning/                   # Decision engine, session planner, mastery calculator
+│   ├── prompts/                    # Day-before exam prompts, zero-to-pro templates
+│   ├── learn-cs/                   # Learn CS AI generator, topic DAG, categories
+│   ├── domain.ts                   # Canonical academic hierarchy & program definitions
+│   └── syllabusData.ts             # Static typed syllabus data for 259 subjects
+├── scripts/                        # Syllabus import and data integrity verification scripts
+└── tests/                          # 16 Vitest test suites (180 automated tests)
+```
+
+---
+
+## Honest Implementation Status
+
+### What is Fully Built & Tested
+- [x] Canonical domain model with program-scoped academic identity (`domain.ts`)
+- [x] Full KTU 2024 scheme syllabus coverage (259 subjects across CS, CS_AI, ER)
+- [x] Deterministic decision engine (`decideNextAction`) across all five learning tasks
+- [x] Time-boxed session planner (`planSession`) with minute-exact allocations
+- [x] Evidence-weighted 0–6 mastery state engine with mistake tracking (`FIX`)
+- [x] Day-Before Exam Attack Mode with 5 time brackets and module priority scoring
+- [x] Interactive live study countdown timer with sound notifications
+- [x] 1-Click AI launchers (ChatGPT, Claude, Gemini) with popup-safe navigation
+- [x] Learn CS catalog (30 subjects, 200+ topics) with high-yield pedagogical prompts
+- [x] Rigorous verification suite: 180 passing Vitest tests, clean lint, clean TypeScript check
+
+### What is Intentionally NOT Built (Design Constraints)
+- **No Embedded LLM Server**: We deliberately do not run a hosted LLM backend or proxy API calls. This guarantees zero API costs, zero telemetry, total privacy, and prevents API token exhaustion for students.
+- **No User Accounts / Cloud Database**: All state resides securely in the student's browser `localStorage`.
+- **No Artificial Gamification**: No streaks, badges, or animated confetti. The interface respects the student's cognitive focus.
+
+---
 
 ## Roadmap
 
-Short and honest.
+- [ ] **State Import / Export**: Allow students to export their `localStorage` learning state to a JSON file and restore it on another device.
+- [ ] **Expanded Written Notes**: Expand handwritten / curated notes coverage beyond the initial 28 core subjects (the learning engine already functions for all 259 subjects via syllabus and PYQs).
+- [ ] **Graded PYQ Confidence**: Upgrade token-overlap PYQ mapping to output graded confidence tags (`high`, `medium`, `suggested`).
+- [ ] **Offline PWA Support**: Add service workers and offline caching for note reading during network dropouts.
 
-- **Expand written notes** — coverage is currently ~28 of 259 subjects; the learning engine
-  already works without notes, so this is content, not architecture.
-- **Export / import learning state** — progress is `localStorage`-only, so it does not follow the
-  student across devices. A JSON export/import is the cheapest meaningful unlock.
-- **Stronger PYQ confidence** — current mapping is token-overlap based and gated on a two-token
-  minimum, but it emits no graded confidence. Emitting a `high`/`medium`/`low` confidence on each
-  link (and downgrading weak links to a *suggested* mapping) would stop thin overlaps from reading
-  as authoritative.
-- **Multi-programme recommendation ranking** — the engine already reads branch preference; a
-  weighted version that optimises across a whole branch is a natural extension.
-
-Explicitly **not** planned: an embedded LLM tutor, accounts/social features, gamification, or
-additional study modes.
-
-## Status
-
-**Implemented and tested:**
-
-- versioned syllabus system (official / pasted / edited, active version, module parsing variants)
-- program-scoped domain model with stable subject / module / topic ids
-- deterministic decision engine across all five tasks
-- time-boxed session planner with exact minute budgets
-- evidence-based 0–6 mastery model
-- mistake tracking with `FIX` resolution
-- revision-due scheduling driving `RECALL`
-- PYQ → topic mapping via significant-token overlap; actual questions stay
-  distinguishable from PYQ-based variations and new practice material, and mapped counts
-  drive topic priority
-- contextual prompt generation for all five tasks
-- single-obvious-action subject UX (Continue Learning) with a clean session lifecycle
-- 159 automated tests, clean lint, clean type check, 1607-page production build
-
-**Not implemented:**
-
-- no backend, no database, no authentication
-- no real LLM calls — prompts are generated client-side for copy/paste
-- no multi-device sync (state is per-browser `localStorage`)
-- no analytics, PWA/offline support, or i18n
-- written notes for ~231 of 259 subjects (subjects without notes still work through the syllabus)
+---
 
 ## Author
 
@@ -312,4 +334,4 @@ additional study modes.
   </a>
 </p>
 
-Repository: [`cosmiccoder200x-sys/TKM-Notes`](https://github.com/cosmiccoder200x-sys/TKM-Notes)
+Repository: [**cosmiccoder200x-sys/TKM-Notes**](https://github.com/cosmiccoder200x-sys/TKM-Notes)

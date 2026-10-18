@@ -1,7 +1,7 @@
 export const TKMCE_OFFICIAL_URL = "https://tkmce.ac.in/";
 
 export const SYLLABUS_VERIFICATION_INSTRUCTION = `SYLLABUS VERIFICATION RULE
-Use the syllabus and topic context supplied by TKM Notes as the primary study context.
+Use the syllabus and topic context supplied by Modulr as the primary study context.
 If any syllabus information is unclear, ambiguous, incomplete, outdated, inconsistent, or uncertain — including:
 - module/unit number
 - topic name
@@ -26,8 +26,8 @@ you actually accessed and checked that source. Do not write "According to TKMCE.
 
 export const SOURCE_PRIORITY_INSTRUCTION = `SOURCE PRIORITY (highest to lowest):
 1. Official TKMCE syllabus/course documents
-2. User-provided syllabus/version selected in TKM Notes
-3. TKM Notes mapped subject/module/topic context
+2. User-provided syllabus/version selected in Modulr
+3. Modulr mapped subject/module/topic context
 4. External educational sources
 5. General model knowledge
 

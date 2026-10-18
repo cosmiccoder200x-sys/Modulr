@@ -1,5 +1,5 @@
 // Typing Practice — localStorage persistence layer.
-// The rest of TKM Notes persists progress the same way (no backend), so results,
+// The rest of Modulr persists progress the same way (no backend), so results,
 // admin sentence edits, weak-key history, and the daily challenge live here.
 
 import { TypingResult, TypingSentence } from "./types";

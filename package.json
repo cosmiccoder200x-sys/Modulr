@@ -1,8 +1,8 @@
 {
-  "name": "tkm-s3-s8-notes",
+  "name": "modulr",
   "version": "1.0.0",
   "private": true,
-  "description": "Adaptive university exam-learning platform for TKM College of Engineering (KTU 2024) that turns syllabus, PYQs, mastery, mistakes, and available study time into a single prioritized learning session.",
+  "description": "Adaptive university exam-learning platform that turns syllabus, PYQs, mastery, mistakes, and available study time into a single prioritized learning session.",
   "keywords": [
     "nextjs",
     "typescript",

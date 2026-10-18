@@ -1,4 +1,4 @@
-# TKM Notes V2 — Repository Audit (RUN 1)
+# Modulr V2 — Repository Audit (RUN 1)
 
 Date: 2026-09-28. Baseline commit: `13cca21`.
 Verification at audit time: `npx tsc --noEmit` clean, `next lint` clean, `vitest run` 9 files / 92 tests passing, working tree clean.

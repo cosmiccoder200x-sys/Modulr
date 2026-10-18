@@ -6,6 +6,7 @@ import {
   syllabusLinkModuleTitle,
 } from "@/lib/learn-cs/syllabus";
 import { PROGRAM_SHORT_LABELS } from "@/lib/urls";
+import { PRODUCT_NAME } from "@/lib/branch";
 
 // Cross-links between a Learn CS topic and the canonical TKM syllabus. Targets
 // resolve from P0/P1 data (no duplication). Shows honest "no notes yet" state.
@@ -25,7 +26,7 @@ export default function SyllabusCrossLinks({
         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">TKM syllabus</span>
         <h3 className="font-display font-semibold text-ink-hi text-lg">See it in your college syllabus</h3>
         <p className="text-xs text-ink-lo leading-relaxed">
-          The same idea taught in the official KTU 2024 scheme — opens the TKM Notes workspace.
+          The same idea taught in the official KTU 2024 scheme — opens the {PRODUCT_NAME} workspace.
         </p>
       </div>
 
@@ -72,7 +73,7 @@ export default function SyllabusCrossLinks({
       </div>
 
       <p className="text-xs text-ink-faint leading-relaxed">
-        TKM Notes links are generated from the canonical syllabus registry — nothing here duplicates
+        {PRODUCT_NAME} links are generated from the canonical syllabus registry — nothing here duplicates
         your college&apos;s official data.
       </p>
     </div>

@@ -1,4 +1,4 @@
-// validate-content.js — content integrity gate for the TKM Notes data layer.
+// validate-content.js — content integrity gate for the Modulr data layer.
 // Usage: node scripts/validate-content.js
 //
 // Combines:

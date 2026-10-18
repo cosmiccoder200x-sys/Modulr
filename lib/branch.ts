@@ -6,9 +6,9 @@ import { subjects } from "./content";
 import { Subject } from "./types";
 import { PROGRAMS, normalizeProgramId as domainNormalizeProgramId, BRANCH_LABELS as domainBranchLabels } from "./domain";
 
-export const PRODUCT_NAME = "TKM Notes";
-export const PRODUCT_TAGLINE = "Exam-focused notes & AI study tools for TKM CE.";
-export const PRODUCT_POSITIONING = "Study less. Prioritize better.";
+export const PRODUCT_NAME = "Modulr";
+export const PRODUCT_TAGLINE = "Adaptive exam engine & AI study workspace.";
+export const PRODUCT_POSITIONING = "Prep less. Prioritize better.";
 
 export const BRANCH_NAME = "Electrical & Computer Engineering";
 export const BRANCH_SHORT = "EC Engineering";

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { PRIMARY_NAV, MOBILE_NAV } from "@/components/navigation/navItems";
 import ThemeToggle from "@/components/ThemeToggle";
 import SearchResults from "@/components/search/SearchResults";
+import { PRODUCT_NAME } from "@/lib/branch";
 
 function isActive(item: { href?: string; label: string }, pathname: string): boolean {
   if (!item.href) return false;

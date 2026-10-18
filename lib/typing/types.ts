@@ -1,5 +1,5 @@
 // Typing Practice — data model.
-// Fully static + localStorage, matching the rest of TKM Notes (no backend).
+// Fully static + localStorage, matching the rest of Modulr (no backend).
 // Seeded sentences ship as typed data; admin edits live in localStorage.
 
 export type TypingModeId = "timed" | "words" | "sentences" | "learning" | "custom";

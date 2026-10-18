@@ -1,4 +1,4 @@
-# Architecture — TKM Notes
+# Architecture — Modulr
 
 This document describes the **implemented** system in `cosmiccoder200x-sys/TKM-Notes`, not a target
 design. Where the implementation is weaker than the concept, this document says so.
@@ -7,7 +7,7 @@ design. Where the implementation is weaker than the concept, this document says 
 
 ## 1. Product architecture
 
-TKM Notes is a **static Next.js application** with no backend, no database, and no runtime API
+Modulr is a **static Next.js application** with no backend, no database, and no runtime API
 calls. All academic content is typed TypeScript data compiled at build time. All student state
 lives in `localStorage` on the student's own device.
 

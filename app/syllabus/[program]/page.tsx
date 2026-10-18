@@ -28,7 +28,7 @@ export default function ProgramPage({ params }: { params: { program: string } })
   return (
     <main className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-8">
-        <span className="eyebrow">TKM Notes · Syllabus</span>
+        <span className="eyebrow">{PRODUCT_NAME} · Syllabus</span>
         <h1 className="font-display font-bold text-3xl text-ink-hi mt-2">{PROGRAM_LABELS[programId]}</h1>
         <p className="text-sm text-ink-lo mt-1">KTU 2024 scheme · S3–S8 · {subs.length} subjects</p>
       </div>

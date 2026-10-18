@@ -1,4 +1,4 @@
-# TKM Notes V2 — Target Architecture (RUN 1)
+# Modulr V2 — Target Architecture (RUN 1)
 
 Companion to `docs/TKM_V2_AUDIT.md`. Design only — no code changes in RUN 1.
 

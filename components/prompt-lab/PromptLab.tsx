@@ -6,6 +6,7 @@ import { ALL_PROMPTS, getPromptById } from "@/lib/prompts/prompts";
 import { StudyPrompt, StudyModeCategory, StudyModeId, FavoritePrompt, RecentPrompt, CATEGORY_ORDER, CATEGORIES } from "@/lib/prompts/types";
 import { getFavorites, addFavorite, removeFavorite, isFavorite, parseContextFromUrl, getModeFromUrl, contextToPromptVars, enrichContext } from "@/lib/prompts/utils";
 import { StudyContext } from "@/lib/prompts/context";
+import { PRODUCT_NAME } from "@/lib/branch";
 import PromptCard from "./PromptCard";
 import PromptBuilder from "./PromptBuilder";
 import PromptFilters from "./PromptFilters";
@@ -187,7 +188,7 @@ export default function PromptLabPage() {
         </h1>
         <p className="text-sm text-ink-lo leading-relaxed mb-4">
           Find the best prompt for whatever you need to do with AI. Copy it, use it with any AI,
-          and add TKM Notes content as optional context.
+          and add {PRODUCT_NAME} content as optional context.
         </p>
         {renderContextBreadcrumb()}
       </div>

@@ -1,12 +1,12 @@
-# CLAUDE.md — TKM Notes
+# CLAUDE.md — Modulr
 
-> **Purpose:** This file gives Claude (or any AI assistant) the full context of the TKM Notes codebase so it can analyze the project and suggest / implement features accurately. Keep it updated when architecture changes.
+> **Purpose:** This file gives Claude (or any AI assistant) the full context of the Modulr codebase so it can analyze the project and suggest / implement features accurately. Keep it updated when architecture changes.
 
 ---
 
 ## 1. Product Overview
 
-**TKM Notes** is a static, AI-assisted exam-preparation workspace for **Electrical & Computer Engineering** students at **TKM College of Engineering** (KTU 2024 scheme, Semesters S3–S8).
+**Modulr** is a static, AI-assisted exam-preparation workspace for **Electrical & Computer Engineering** students at **TKM College of Engineering** (KTU 2024 scheme, Semesters S3–S8).
 
 - It ranks every topic by real exam weightage and turns available study time into a prioritized, reason-backed plan.
 - It ships a **Prompt Lab**: a library of copy-ready AI prompts (Learn, Active Recall, PYQ Intelligence, Exam Answer, Strict Examiner, Problem Solver, Mock Exam, Revision, Mistake Fixer, Score 90+, and **Syllabus Complete**) that students paste into ChatGPT / Gemini / Claude.
@@ -14,7 +14,7 @@
 - No chatbot, no backend, no database. All content is typed TypeScript data; all "AI" prompts are generated client-side for copy-paste.
 
 **Brand identity (source of truth = `lib/branch.ts`):**
-- `PRODUCT_NAME = "TKM Notes"` (was "PrepPilot" — fully renamed)
+- `PRODUCT_NAME = "Modulr"` (was "PrepPilot" — fully renamed)
 - `PRODUCT_TAGLINE = "Exam-focused notes & AI study tools for TKM CE."`
 - `PRODUCT_POSITIONING = "Study less. Prioritize better."`
 - `BRANCH_NAME = "Electrical & Computer Engineering"`, `BRANCH_RANGE = "S3–S8"`
@@ -177,7 +177,7 @@ lib/
     index.ts, types.ts, priority.ts, questionTypes.ts, planner.ts,
     nightBefore.ts, mastery.ts, progress.ts, recommendations.ts
   search.ts                  Ctrl/⌘+K command-palette search across all content types
-                             (TKM notes + Learn CS subject/topic hits via `href`).
+                             (Modulr + Learn CS subject/topic hits via `href`).
   syllabusText.ts            Syllabus reference text for prompts.
   learn-cs/                  Learn CS catalog + engines (see §10).
     index.ts                 LEARN_SUBJECTS (30), getLearnSubject, subjectTopics,
