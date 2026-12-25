@@ -4,7 +4,7 @@ import PaletteButton from "@/components/PaletteButton";
 import BranchSelect from "@/components/navigation/BranchSelect";
 import BranchPicker from "@/components/BranchPicker";
 import HomeStudyStatus from "@/components/mastery/HomeStudyStatus";
-import QuickPlannerForm from "@/components/planner/QuickPlannerForm";
+
 import { semesters } from "@/lib/content";
 import { BRANCH_RANGE, PRODUCT_NAME } from "@/lib/branch";
 
@@ -19,11 +19,10 @@ export default function HomePage() {
             {PRODUCT_NAME} · {BRANCH_RANGE}
           </div>
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-ink-hi leading-[1.1] tracking-tight max-w-3xl">
-            Prep less. <span className="text-signal">Prioritize better.</span>
+            Your syllabus. <span className="text-signal">A better way to learn.</span>
           </h1>
           <p className="text-base sm:text-lg text-ink-lo leading-relaxed max-w-2xl font-light">
-            The adaptive exam engine for TKM — official syllabus,
-            prioritized practice, a PYQ bank, AI study tools, and progress tracking.
+            Turn your syllabus into a study prompt that helps you learn, practise, and revise one topic at a time.
           </p>
           <BranchSelect />
         </div>
@@ -41,26 +40,14 @@ export default function HomePage() {
             <PaletteButton label="Search subjects, topics, formulas..." large />
           </div>
 
-          {/* Quick planner */}
           <div className="card p-5 space-y-3 flex flex-col justify-between">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-[10px] font-mono text-signal uppercase tracking-wider">
-                <span>✱ AI Study Planner</span>
-              </div>
-              <p className="text-xs text-ink-lo">Tell us your time budget. We generate a custom optimized revision track.</p>
-            </div>
-            <QuickPlannerForm />
+            <div><div className="eyebrow text-signal">Start studying</div><p className="text-sm text-ink-lo mt-2">Choose a subject to generate a personalised prompt from its syllabus.</p></div>
+            <Link href="/syllabus" className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-signal px-4 py-2 font-semibold text-bg">Choose your subject →</Link>
           </div>
         </div>
 
         {/* Action tags */}
         <div className="flex flex-wrap gap-2 pt-2">
-          <Link
-            href="/planner"
-            className="font-mono text-[11px] uppercase tracking-wider px-4 py-2 rounded-full border border-bg-border text-ink-hi hover:border-signal hover:text-signal hover:bg-signal/5 transition-all"
-          >
-            Open Full Planner →
-          </Link>
           <a
             href="#current-semester"
             className="font-mono text-[11px] uppercase tracking-wider px-4 py-2 rounded-full bg-signal text-white hover:bg-signal-dim transition-all shadow-sm"
@@ -86,10 +73,10 @@ export default function HomePage() {
       {/* How it works — editorial cards */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { title: "Prioritize", body: "Every module ranked by real exam weightage — know exactly what the paper rewards." },
-          { title: "Plan", body: "Tell us the time you have. Get a step-by-step plan with reasons, not generic advice." },
-          { title: "Practice", body: "Attack HIGH PRIORITY questions first, grouped by type so you spot the pattern." },
-          { title: "Revise", body: "Speed-revise with formulas, definitions and night-before bullets that actually stick." },
+          { title: "Choose", body: "Pick your branch, semester, and subject." },
+          { title: "Generate", body: "Build a prompt using the syllabus and your learning goals." },
+          { title: "Learn", body: "Paste it into your preferred AI assistant and study interactively." },
+          { title: "Track", body: "Mark topics as you progress and return whenever you need." },
         ].map((s, i) => (
           <div key={s.title} className="card p-5 flex flex-col gap-2 relative group overflow-hidden">
             <div className="absolute top-0 left-0 w-1 h-full bg-bg-border group-hover:bg-signal transition-all" />

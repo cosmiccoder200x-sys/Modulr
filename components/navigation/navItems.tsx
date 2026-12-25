@@ -17,12 +17,11 @@ export function isActive(item: NavItem, pathname: string): boolean {
 
 export const PRIMARY_NAV: NavItem[] = [
   { label: "Home", href: "/", icon: "home" },
-  { label: "AI Study", href: "/ai-study", icon: "learn" },
+  { label: "Prompts", href: "/prompt-lab", icon: "learn" },
   { label: "Syllabus", href: "/syllabus", icon: "subjects" },
   { label: "PYQs", href: "/pyqs", icon: "pyq" },
   { label: "Revision", href: "/revision", icon: "revision" },
 
-  { label: "Planner", href: "/planner", icon: "planner" },
   { label: "Learn CS", href: "/learn-cs", icon: "terminal" },
 ];
 
@@ -32,12 +31,11 @@ export const FOOTER_NAV: NavItem[] = [
 
 export const MOBILE_NAV: NavItem[] = [
   { label: "Home", href: "/", icon: "home" },
-  { label: "AI Study", href: "/ai-study", icon: "learn" },
+  { label: "Prompts", href: "/prompt-lab", icon: "learn" },
   { label: "Syllabus", href: "/syllabus", icon: "subjects" },
   { label: "PYQs", href: "/pyqs", icon: "pyq" },
   { label: "Revision", href: "/revision", icon: "revision" },
 
-  { label: "Planner", href: "/planner", icon: "planner" },
   { label: "Learn CS", href: "/learn-cs", icon: "terminal" },
   { label: "Search", onClick: () => window.dispatchEvent(new CustomEvent("tkm:open-palette")), icon: "search" },
 ];
@@ -45,7 +43,7 @@ export const MOBILE_NAV: NavItem[] = [
 // Fixed 5-slot bottom navigation bar on phones.
 export const MOBILE_BOTTOM_NAV: NavItem[] = [
   { label: "Home", href: "/", icon: "home" },
-  { label: "AI Study", href: "/ai-study", icon: "learn" },
+  { label: "Prompts", href: "/prompt-lab", icon: "learn" },
   { label: "Syllabus", href: "/syllabus", icon: "subjects" },
   { label: "Learn CS", href: "/learn-cs", icon: "terminal" },
   { label: "Search", onClick: () => window.dispatchEvent(new CustomEvent("tkm:open-palette")), icon: "search" },
@@ -53,12 +51,11 @@ export const MOBILE_BOTTOM_NAV: NavItem[] = [
 
 export const MOBILE_DRAWER_ITEMS: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
-  { href: "/ai-study", label: "AI Study", icon: "learn" },
+  { href: "/prompt-lab", label: "Prompts", icon: "learn" },
   { href: "/syllabus", label: "Syllabus", icon: "subjects" },
   { href: "/pyqs", label: "PYQs", icon: "pyq" },
   { href: "/revision", label: "Revision", icon: "revision" },
 
-  { href: "/planner", label: "Planner", icon: "planner" },
   { href: "/learn-cs", label: "Learn CS", icon: "terminal" },
 ];
 
