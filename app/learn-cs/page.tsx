@@ -38,10 +38,10 @@ export default function LearnCsPage() {
 
         <div className="flex flex-wrap gap-2 pt-2">
           <Link
-            href="/learn-cs/roadmap"
+            href="#roadmap"
             className="font-mono text-[11px] uppercase tracking-wider px-4 py-2 rounded-full bg-signal text-white hover:bg-signal-dim transition-all shadow-sm"
           >
-            Start the Roadmap →
+            Explore learning paths →
           </Link>
           <Link
             href="/learn-cs/my-learning"
@@ -79,9 +79,18 @@ export default function LearnCsPage() {
         </div>
 
         <p className="text-sm text-ink-lo leading-relaxed max-w-2xl">
-          Do not know what to learn next? Follow this order — each subject prepares you for the ones after it.
+          Explore these subjects in the order that fits your goal. Skip topics you already know; this list is a catalogue, not a required sequence.
         </p>
 
+        <div className="grid gap-3 sm:grid-cols-2">
+          {[
+            {title: "DSA & competitive programming", text: "Choose one language → practise problem solving → DSA → contests", href: "/learn-cs/data-structures-and-algorithms"},
+            {title: "Software engineering", text: "Programming → Git → DSA → databases → APIs → projects", href: "/learn-cs/git-and-github"},
+            {title: "AI & data science", text: "Python → mathematics → statistics → data analysis → machine learning", href: "/learn-cs/python-programming"},
+            {title: "Explore CS", text: "Programming → systems → networks → databases", href: "/learn-cs/operating-systems"},
+          ].map(path => <Link key={path.title} href={path.href} className="card p-4 space-y-2 hover:border-signal/50"><h3 className="font-display font-semibold text-ink-hi">{path.title} →</h3><p className="text-sm text-ink-lo">{path.text}</p></Link>)}
+        </div>
+        <h3 className="font-display font-semibold text-ink-hi">All subjects</h3>
         <ol className="space-y-1">
           {RECOMMENDED_ROADMAP.map((slug, i) => {
             const subject = getLearnSubject(slug);
