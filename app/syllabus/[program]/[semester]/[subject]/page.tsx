@@ -5,15 +5,12 @@ import SubjectHeader from "@/components/subject/SubjectHeader";
 import SyllabusSourceStrip from "@/components/subject/SyllabusSourceStrip";
 import StudyPromptStudio from "@/components/subject/StudyPromptStudio";
 import SubjectMasteryBar from "@/components/mastery/SubjectMasteryBar";
-import ModuleCard from "@/components/subject/ModuleCard";
-import ModuleAccordion from "@/components/ModuleAccordion";
 import { ProgramId } from "@/lib/types";
 import { findSubject, semesters, subjects, syllabusModulesFor } from "@/lib/content";
 import { getSubjectContent } from "@/lib/notes";
 import { PRODUCT_NAME } from "@/lib/branch";
 import { programFromSlug, programSlug } from "@/lib/urls";
 import { PROGRAMS } from "@/lib/domain";
-import { estimatedSubjectMinutes } from "@/lib/study";
 
 function allSubjectsFor(programId: ProgramId, semesterId: string) {
   return subjects.filter((s) => s.programId === programId && s.semesterId === semesterId);
@@ -62,12 +59,11 @@ export default function SubjectPage({
   const content = getSubjectContent(subject.code, programId);
   const notesModules = content?.modules ?? [];
   const syllabusMods = syllabusModulesFor(programId, subject.code);
-  const estimatedMinutes = estimatedSubjectMinutes(notesModules);
   const pyqCount = notesModules.reduce((n, m) => n + m.examFocus.length, 0);
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-8 space-y-8">
-      <SubjectHeader subject={subject} moduleCount={notesModules.length} />
+      <SubjectHeader subject={subject} moduleCount={syllabusMods.length || notesModules.length} />
 
       <SyllabusSourceStrip
         programId={programId}
@@ -95,22 +91,14 @@ export default function SubjectPage({
           <div className="flex items-baseline gap-3">
             <span className="eyebrow text-ink-hi">Modules</span>
           </div>
-          {notesModules.length > 0 && (
+          {(syllabusMods.length > 0 || notesModules.length > 0) && (
             <span className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-              {notesModules.length} modules
+              {syllabusMods.length || notesModules.length} modules
             </span>
           )}
         </div>
 
-        {notesModules.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {notesModules.map((m, i) => (
-              <ModuleCard key={m.id} index={i} module={m} subject={subject} />
-            ))}
-          </div>
-        )}
-
-        {notesModules.length === 0 && syllabusMods.length > 0 && (
+        {syllabusMods.length > 0 && (
           <div className="space-y-2">
             {syllabusMods.map((m) => (
               <details
@@ -136,11 +124,17 @@ export default function SubjectPage({
           </div>
         )}
 
+        {syllabusMods.length === 0 && notesModules.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {notesModules.map((m, i) => <div key={m.id} className="card px-4 py-3 text-sm text-ink-hi"><span className="font-mono text-ink-faint mr-2">{String(i + 1).padStart(2, "0")}</span>{m.title}</div>)}
+          </div>
+        )}
+
         {notesModules.length === 0 && syllabusMods.length === 0 && (
           <div className="card p-8 text-center">
             <p className="text-base text-ink-hi mb-1">Module breakdown not available yet</p>
             <p className="text-sm text-ink-lo">
-              Use AI Study to explore this subject module by module and build your own notes.
+              Add the syllabus using Manage above to create a study prompt.
             </p>
           </div>
         )}
@@ -197,38 +191,6 @@ export default function SubjectPage({
         </section>
       )}
 
-      {/* Resources — notes are secondary */}
-      <section className="space-y-4">
-        <div className="border-b border-bg-border/40 pb-2">
-          <span className="eyebrow text-ink-hi">Notes / Resources</span>
-          <p className="text-xs text-ink-lo mt-1 max-w-xl">
-            Exam-focused notes are optional context — Continue Learning above works even without them.
-          </p>
-        </div>
-
-        {notesModules.length > 0 ? (
-          <ModuleAccordion
-            modules={notesModules}
-            subjectCode={subject.code}
-            subjectName={subject.name}
-            programId={programId}
-          />
-        ) : (
-          <div className="card p-8 text-center">
-            <p className="text-base text-ink-hi mb-1">Notes for this subject aren&apos;t written yet</p>
-            <p className="text-sm text-ink-lo">
-              Continue Learning above adapts to this subject anyway — it teaches from your active syllabus.
-            </p>
-          </div>
-        )}
-      </section>
-
-    {notesModules.length > 0 && estimatedMinutes > 0 && (
-        <p className="text-xs text-ink-faint">
-          ≈ {estimatedMinutes >= 60 ? `${Math.round(estimatedMinutes / 60)}h` : `${estimatedMinutes}m`} of
-          curated content available across this subject.
-        </p>
-      )}
       <p className="text-sm text-ink-lo">Found an error or missing syllabus topic? <a className="text-signal underline" href="https://github.com/cosmiccoder200x-sys/Modulr/issues/new" target="_blank" rel="noreferrer">Report it on GitHub</a>.</p>
     </main>
   );

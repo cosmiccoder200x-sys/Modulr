@@ -57,7 +57,7 @@ export default function SubjectHeader({
 
       <p className="text-base text-ink-lo">
         {moduleCount > 0
-          ? `${moduleCount} modules · Notes and practice available`
+          ? `${moduleCount} modules`
           : "Study using the available syllabus. Check the source and coverage before relying on it."}
       </p>
 
