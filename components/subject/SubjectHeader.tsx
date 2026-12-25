@@ -57,8 +57,8 @@ export default function SubjectHeader({
 
       <p className="text-base text-ink-lo">
         {moduleCount > 0
-          ? `${moduleCount} modules · Practice & PYQs ready`
-          : "Official KTU 2024 syllabus subject — study with practice, PYQs and AI tools."}
+          ? `${moduleCount} modules · Notes and practice available`
+          : "Study using the available syllabus. Check the source and coverage before relying on it."}
       </p>
 
       {moduleCount > 0 && (

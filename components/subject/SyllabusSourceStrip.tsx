@@ -9,7 +9,7 @@ import { syllabusManagerUrl } from "@/lib/urls";
 import { copyToClipboard } from "@/lib/prompts/utils";
 
 const SOURCE_LABEL: Record<SyllabusSource, string> = {
-  official: "Official syllabus",
+  official: "Built-in syllabus (verify against course document)",
   user_pasted: "Pasted syllabus",
   user_edited: "Edited syllabus",
 };
