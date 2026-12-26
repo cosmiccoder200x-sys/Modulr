@@ -77,6 +77,7 @@ export default function Header({
           })}
         </nav>
 
+        <Link href="/" aria-label="Modulr home" className="md:hidden flex items-center gap-2 text-ink-hi font-display text-xl font-extrabold tracking-tight"><span aria-hidden="true" className="terminal-brand-mark" />{PRODUCT_NAME}</Link>
         <div className="ml-auto flex items-center gap-2">
           {showSearch && (
             <button
@@ -106,14 +107,14 @@ export default function Header({
 
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="md:hidden flex items-center justify-center w-9 h-9 rounded-md hover:bg-bg-surface focus:outline-none focus-visible:outline"
+            className="md:hidden flex flex-col gap-1.5 items-center justify-center w-11 h-11 rounded-md hover:bg-bg-surface focus:outline-none focus-visible:outline"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
             <span className="sr-only">Menu</span>
-            <span className={`block w-5 h-px bg-ink-faint transition-all ${menuOpen ? "translate-y-[6px] rotate-45" : ""}`} />
+            <span className={`block w-5 h-px bg-ink-faint transition-all ${menuOpen ? "translate-y-[7px] rotate-45" : ""}`} />
             <span className={`block w-5 h-px bg-ink-faint transition-all ${menuOpen ? "opacity-0" : ""}`} />
-            <span className={`block w-5 h-px bg-ink-faint transition-all ${menuOpen ? "-translate-y-[6px] -rotate-45" : ""}`} />
+            <span className={`block w-5 h-px bg-ink-faint transition-all ${menuOpen ? "-translate-y-[7px] -rotate-45" : ""}`} />
           </button>
         </div>
       </div>

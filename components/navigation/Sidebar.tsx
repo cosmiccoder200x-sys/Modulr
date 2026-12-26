@@ -15,7 +15,7 @@ export default function Sidebar() {
     >
       <div className="px-5 py-4 border-b border-bg-border/40 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
-          <span className="w-3 h-3 rounded-sm border-2 border-signal" />
+          <span aria-hidden="true" className="terminal-brand-mark" />
           <span className="font-display font-bold text-lg text-ink-hi tracking-tight">
             {PRODUCT_NAME}
           </span>

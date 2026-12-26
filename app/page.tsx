@@ -11,7 +11,7 @@ export default function HomePage() {
         <p className="terminal-kicker"><span className="inline-block h-2.5 w-2.5 bg-signal" /> The learning terminal</p>
         <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-ink-hi sm:text-6xl">Your syllabus,<br /><span className="terminal-highlight">made actionable.</span></h1>
         <p className="max-w-xl text-base leading-relaxed text-ink-lo sm:text-lg">Turn your syllabus into focused study prompts, tailored to your subject and learning goal.</p>
-        <div className="flex flex-wrap items-center gap-4 pt-1"><Link href="/syllabus" className="terminal-primary inline-flex min-h-[48px] items-center justify-center px-6 py-3 text-sm font-bold"><span aria-hidden="true" className="mr-3 text-lg">+</span> Choose a subject <span aria-hidden="true" className="ml-5">→</span></Link><a href="#how-it-works" className="text-sm font-medium text-ink-lo underline underline-offset-4 hover:text-signal">How it works</a></div>
+        <div className="flex flex-wrap items-center gap-4 pt-1"><Link href="/syllabus" className="terminal-primary inline-flex min-h-[48px] items-center justify-center px-6 py-3 text-sm font-bold"><span aria-hidden="true" className="mr-3 text-lg">+</span> Choose a subject <span aria-hidden="true" className="ml-5">→</span></Link><div className="flex flex-wrap gap-2" aria-label="Explore branches"><Link href="/syllabus/er" className="terminal-branch-chip">ER</Link><Link href="/syllabus/cse" className="terminal-branch-chip">CS</Link><Link href="/syllabus/cse-ai" className="terminal-branch-chip">CS-AI</Link></div></div>
       </div>
       <div aria-hidden="true" className="terminal-art hidden lg:block"><span /><span /><span /><span /></div>
     </section>

@@ -45,10 +45,10 @@ export default function MobileNavigation() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-bg border-t border-bg-border"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-bg border-t border-bg-border pb-[env(safe-area-inset-bottom)]"
       aria-label="Mobile bottom navigation"
     >
-      <div className="grid grid-cols-5">
+      <div className="grid grid-cols-5 min-h-[64px]">
         {MOBILE_BOTTOM_NAV.map((item) => (
           <MobileNavItem key={item.label} item={item} />
         ))}

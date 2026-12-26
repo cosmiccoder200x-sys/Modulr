@@ -264,3 +264,18 @@
 .terminal-art span:nth-child(3) { @apply bottom-16 left-16; }
 .terminal-art span:nth-child(4) { @apply right-0 top-0 h-10 w-10 border-0; background: #f6df51; }
 }
+
+@layer components {
+  .terminal-brand-mark { position: relative; display: inline-block; width: 21px; height: 21px; background: rgb(var(--color-signal)); flex-shrink: 0; }
+  .terminal-brand-mark::before { content: ""; position: absolute; width: 15px; height: 15px; border: 1.5px solid rgb(var(--color-signal)); left: 9px; top: -5px; }
+  .terminal-brand-mark::after { content: ""; position: absolute; width: 7px; height: 7px; background: #f6df51; right: -7px; top: -7px; }
+  .terminal-branch-chip { @apply inline-flex min-h-[40px] items-center rounded-md border border-bg-border px-3 text-xs font-bold text-ink-hi transition-colors hover:border-signal hover:text-signal; }
+  .terminal-step { @apply flex items-center gap-3 font-display text-base font-bold text-ink-hi; }
+  .terminal-step span { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal text-sm font-bold text-white; }
+  .dark .terminal-step span { color: #101b3c; }
+}
+@media (max-height: 500px) { .prompt-copy-bar { position: static; } }
+
+@media (max-width: 767px) {
+  #study-prompts input, #study-prompts select, #study-prompts textarea { font-size: 16px; }
+}
