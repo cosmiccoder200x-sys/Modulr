@@ -70,14 +70,12 @@ export default function PyqsExplorer({ entries }: { entries: PyqEntry[] }) {
   return (
     <main className="max-w-4xl mx-auto px-4 py-8 space-y-6">
       <header className="space-y-3 border-b border-bg-border pb-6">
-        <div className="section-kicker">PYQ Bank</div>
+        <div className="section-kicker">Practice bank</div>
         <h1 className="font-display font-bold text-3xl sm:text-4xl text-ink-hi leading-tight tracking-tight">
-          Previous-Year Questions
+          Practice Questions
         </h1>
         <p className="text-sm text-ink-lo leading-relaxed max-w-2xl">
-          Every high-priority exam question from your syllabus, aggregated into one filterable bank.
-          Filters use only the metadata that currently exists — subject, module, and question
-          weightage. Year-wise papers and per-question marks will appear here as they are added.
+          Practice questions grouped by subject and module. Source papers, years and marks are not verified. Priority is an editorial label, not measured exam weightage.
         </p>
       </header>
 
@@ -162,7 +160,7 @@ export default function PyqsExplorer({ entries }: { entries: PyqEntry[] }) {
           </select>
         </label>
 
-        <div className="flex items-center gap-1.5" role="group" aria-label="Filter by weightage">
+        <div className="flex items-center gap-1.5" role="group" aria-label="Filter by editorial priority">
           {([
             { v: "all", label: "All" },
             { v: "high", label: "High" },
@@ -239,19 +237,12 @@ export default function PyqsExplorer({ entries }: { entries: PyqEntry[] }) {
                                   moduleName: q.moduleTitle,
                                   question: q.question,
                                   contentType: "exam-question",
-                                  marks: (q.weightage === "high" ? 8 : q.weightage === "medium" ? 5 : 2).toString(),
                                 },
                                 "exam-answer"
                               )}
                               className="font-mono text-[10px] uppercase tracking-wide px-2.5 py-1.5 rounded-card border border-bg-border text-ink-faint hover:border-signal hover:text-signal transition-colors"
                             >
                               Practice with AI
-                            </Link>
-                            <Link
-                              href={subjectUrl(q.programId, q.semesterId, q.subjectSlug, q.moduleId)}
-                              className="font-mono text-[10px] uppercase tracking-wide px-2.5 py-1.5 rounded-card border border-bg-border text-ink-faint hover:border-signal hover:text-signal transition-colors"
-                            >
-                              Open in notes
                             </Link>
                             <Link
                               href={`/practice?program=${programFromSlug(q.programId)}&semester=${q.semesterId}&subject=${encodeURIComponent(q.subjectCode)}`}
