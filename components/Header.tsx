@@ -47,7 +47,8 @@ export default function Header({
   return (
     <header className="sticky top-0 z-40 bg-bg border-b border-bg-border">
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-3">
-        <nav className={`hidden md:flex items-center gap-1 ml-2 ${showNav ? "" : "md:hidden"}`} aria-label="Main navigation">
+        <Link href="/" aria-label="Modulr home" className="flex shrink-0 items-center gap-2 text-ink-hi font-display text-2xl font-extrabold tracking-tight">{PRODUCT_NAME}</Link>
+        <nav className={`hidden lg:flex items-center gap-1 ml-auto ${showNav ? "" : "lg:hidden"}`} aria-label="Main navigation">
           {PRIMARY_NAV.map((n) => {
             const active = isActive(n, pathname);
             const className = `font-mono text-[11px] uppercase tracking-wide px-3 py-1.5 rounded-md transition-colors ${active ? "text-signal bg-signal/10 border border-signal-dim" : "text-ink-faint hover:text-ink-hi hover:bg-bg-surface border border-transparent"}`;
@@ -77,7 +78,6 @@ export default function Header({
           })}
         </nav>
 
-        <Link href="/" aria-label="Modulr home" className="md:hidden flex items-center gap-2 text-ink-hi font-display text-xl font-extrabold tracking-tight"><span aria-hidden="true" className="terminal-brand-mark" />{PRODUCT_NAME}</Link>
         <div className="ml-auto flex items-center gap-2">
           {showSearch && (
             <button
@@ -107,7 +107,7 @@ export default function Header({
 
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="md:hidden flex flex-col gap-1.5 items-center justify-center w-11 h-11 rounded-md hover:bg-bg-surface focus:outline-none focus-visible:outline"
+            className="lg:hidden flex flex-col gap-1.5 items-center justify-center w-11 h-11 rounded-md hover:bg-bg-surface focus:outline-none focus-visible:outline"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
@@ -120,7 +120,7 @@ export default function Header({
       </div>
 
       {menuOpen && (
-        <nav className="md:hidden border-t border-bg-border bg-bg-surface" aria-label="Mobile navigation">
+        <nav className="lg:hidden border-t border-bg-border bg-bg-surface" aria-label="Mobile navigation">
           <div className="max-w-6xl mx-auto px-4 py-2 flex flex-col gap-1">
             {MOBILE_NAV.map((n) => {
               const active = isActive(n, pathname);

@@ -10,17 +10,17 @@
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
     /* Light theme (preserved/functional) */
-    --color-bg:            248 247 243;  /* clean neutral */
-    --color-bg-surface:    255 255 255;  /* white */
-    --color-bg-raised:     245 247 251;  /* raised surface */
-    --color-bg-hover:      244 245 248;  /* #F4F5F8 */
-    --color-border:        207 214 226;  /* cool border */
-    --color-ink-hi:        17 24 39;     /* #111827 */
-    --color-ink-lo:        75 85 99;     /* #4B5563 */
+    --color-bg:            250 244 223;  /* buttercream */
+    --color-bg-surface:    255 250 236;  /* soft paper */
+    --color-bg-raised:     243 233 209;  /* warm paper */
+    --color-bg-hover:      247 237 216;  /* hover */
+    --color-border:        211 194 177;  /* warm border */
+    --color-ink-hi:        51 37 59;     /* aubergine */
+    --color-ink-lo:        88 73 78;     /* muted ink */
     --color-ink-faint:     107 114 128;  /* #6B7280 */
     --color-ink-faintest:  156 163 175;  /* #9CA3AF */
-    --color-signal:        39 89 217;   /* cobalt */
-    --color-signal-dim:    30 65 168;   /* deep cobalt */
+    --color-signal:        164 57 42;   /* accessible coral */
+    --color-signal-dim:    131 44 34;   /* deep coral */
     --color-weight:        245 158 11;   /* #F59E0B */
     --color-weight-dim:    217 119 6;    /* #D97706 */
     --color-critical:      239 68 68;    /* #EF4444 */
@@ -39,8 +39,8 @@
     --color-ink-lo:        161 161 170;  /* Secondary #A1A1AA */
     --color-ink-faint:     113 113 122;  /* Muted #71717A */
     --color-ink-faintest:  63 63 70;     /* Fainter */
-    --color-signal:        135 167 255; /* accessible blue */
-    --color-signal-dim:    101 139 244; /* blue */
+    --color-signal:        255 160 143; /* light coral */
+    --color-signal-dim:    236 129 112; /* coral */
     --color-weight:        251 191 36;   /* #FBBF24 */
     --color-weight-dim:    245 158 11;   /* #F59E0B */
     --color-critical:      248 113 113;  /* #F87171 */
@@ -278,4 +278,22 @@
 
 @media (max-width: 767px) {
   #study-prompts input, #study-prompts select, #study-prompts textarea { font-size: 16px; }
+}
+
+@layer components {
+  .studio-primary { @apply inline-flex min-h-[48px] items-center justify-center rounded-full px-6 py-3 font-display font-bold transition-colors; background: #ef806e; color: #2d1b30; }
+  .studio-primary:hover { background: #f49b89; }
+  .studio-tab { @apply inline-flex min-h-[44px] items-center justify-center rounded-t-2xl px-5 py-2 text-sm font-bold transition-colors; background: #ead9bd; color: #33253b; }
+  .studio-tab-active { background: #4a2947; color: #fff8e9; }
+  .studio-hero-art { position: relative; width: 100%; aspect-ratio: 1.94; }
+  .studio-art-image { width: 100%; height: 100%; object-fit: contain; }
+  .studio-art-label { position:absolute; color:#33253b; font-size:clamp(.75rem,1.35vw,1rem); font-weight:800; line-height:1.15; max-width:27%; }
+  .studio-art-label--a { left:15%; top:23%; transform:rotate(-5deg); }
+  .studio-art-label--b { right:15%; top:23%; transform:rotate(4deg); }
+  .studio-art-label--c { right:16%; bottom:23%; transform:rotate(-4deg); }
+  .studio-art-label--d { left:15%; bottom:23%; transform:rotate(4deg); }
+  .studio-art-label--center { top:44%; left:42%; max-width:18%; text-align:center; }
+  .dark .studio-tab { background:#483d46; color:#fff8e9; }
+  .dark .studio-tab-active { background:#ef806e; color:#2d1b30; }
+  .dark .studio-primary { color:#2d1b30; }
 }

@@ -37,7 +37,7 @@ export default function BranchPicker() {
              key={p.id}
              type="button"
              onClick={() => choose(p.id)}
-             className={`card p-4 text-left flex flex-col gap-2 transition-all hover:border-signal/50 group ${
+             className={`card p-4 text-left flex flex-col gap-2 transition-all hover:border-signal/50 group rounded-2xl ${
                isActive ? "border-signal/60 bg-signal/5 shadow-md shadow-signal/10" : ""
              }`}
            >
