@@ -24,6 +24,7 @@ export default function HomePage() {
           <p className="text-base sm:text-lg text-ink-lo leading-relaxed max-w-2xl font-light">
             Turn your syllabus into a study prompt that helps you learn, practise, and revise one topic at a time.
           </p>
+          <Link href="/syllabus" className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-signal px-6 py-3 font-semibold text-bg">Choose your subject →</Link>
           <BranchSelect />
         </div>
 
@@ -91,7 +92,7 @@ export default function HomePage() {
       <section id="current-semester" className="scroll-mt-20 space-y-6 pt-4">
         <div className="flex items-baseline justify-between gap-3 flex-wrap border-b border-bg-border/40 pb-3">
           <div className="flex items-baseline gap-3">
-            <span className="eyebrow text-ink-hi">Current Semester</span>
+            <span className="eyebrow text-ink-hi">Browse subjects</span>
           </div>
           <Link href="/syllabus" className="font-mono text-[11px] text-signal hover:text-signal-dim transition-colors uppercase tracking-wider">
             Open Syllabus →

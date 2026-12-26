@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { subjectsForSemester } from "@/lib/content";
-import { getSubjectContent } from "@/lib/notes";
 import { ProgramId } from "@/lib/types";
 import { normalizeProgramId } from "@/lib/branch";
 import { subjectUrl } from "@/lib/urls";
@@ -35,7 +34,6 @@ export default function SemesterExplorer({
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {subjects.map((subject) => {
-          const hasNotes = Boolean(getSubjectContent(subject.code, subject.programId));
           return (
             <Link
               key={`${subject.programId}:${subject.code}`}
@@ -49,7 +47,6 @@ export default function SemesterExplorer({
                 <div className="flex items-center gap-1.5 mt-2 text-ink-faint">
                   <span className="text-xs font-mono">{subject.code}</span>
                   <span className="text-xs">· {subject.credits} credits</span>
-                  {hasNotes && <span className="chip ml-1 border-signal-dim text-signal">notes</span>}
                 </div>
               </div>
               <svg
