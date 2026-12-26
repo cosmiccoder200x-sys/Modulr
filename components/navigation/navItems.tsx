@@ -19,7 +19,7 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: "Home", href: "/", icon: "home" },
   { label: "Prompts", href: "/prompt-lab", icon: "learn" },
   { label: "Syllabus", href: "/syllabus", icon: "subjects" },
-  { label: "PYQs", href: "/pyqs", icon: "pyq" },
+  { label: "Practice", href: "/pyqs", icon: "pyq" },
   { label: "Revision", href: "/revision", icon: "revision" },
 
   { label: "Learn CS", href: "/learn-cs", icon: "terminal" },
@@ -33,7 +33,7 @@ export const MOBILE_NAV: NavItem[] = [
   { label: "Home", href: "/", icon: "home" },
   { label: "Prompts", href: "/prompt-lab", icon: "learn" },
   { label: "Syllabus", href: "/syllabus", icon: "subjects" },
-  { label: "PYQs", href: "/pyqs", icon: "pyq" },
+  { label: "Practice", href: "/pyqs", icon: "pyq" },
   { label: "Revision", href: "/revision", icon: "revision" },
 
   { label: "Learn CS", href: "/learn-cs", icon: "terminal" },
@@ -53,7 +53,7 @@ export const MOBILE_DRAWER_ITEMS: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
   { href: "/prompt-lab", label: "Prompts", icon: "learn" },
   { href: "/syllabus", label: "Syllabus", icon: "subjects" },
-  { href: "/pyqs", label: "PYQs", icon: "pyq" },
+  { href: "/pyqs", label: "Practice", icon: "pyq" },
   { href: "/revision", label: "Revision", icon: "revision" },
 
   { href: "/learn-cs", label: "Learn CS", icon: "terminal" },
