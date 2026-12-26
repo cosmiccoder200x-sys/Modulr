@@ -9,13 +9,13 @@ import { PRODUCT_NAME } from "@/lib/branch";
 export default function Sidebar() {
   return (
     <aside
-      className="hidden md:flex flex-col w-60 shrink-0 bg-bg-surface border-r border-bg-border rounded-2xl min-h-0"
+      className="hidden md:flex flex-col w-60 shrink-0 bg-bg-surface border-r border-bg-border rounded-xl min-h-0"
       role="navigation"
       aria-label="Main navigation"
     >
       <div className="px-5 py-4 border-b border-bg-border/40 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
-          <span className="w-2.5 h-2.5 rounded-sm bg-signal rotate-45 group-hover:rotate-90 transition-transform" />
+          <span className="w-3 h-3 rounded-sm border-2 border-signal" />
           <span className="font-display font-bold text-lg text-ink-hi tracking-tight">
             {PRODUCT_NAME}
           </span>

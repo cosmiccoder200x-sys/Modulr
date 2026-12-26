@@ -26,8 +26,9 @@ export default function StudyPromptStudio({programId, semesterId, subjectCode, s
   const storageKey = `modulr:study-progress:${programId}:${semesterId}:${subjectCode}`;
   useEffect(() => {
     setVersion(getEffectiveVersion(programId, subjectCode));
+    try { localStorage.setItem("modulr:recent-subject", JSON.stringify({name: subjectName, code: subjectCode, program: programId, url: `/syllabus/${programId === "CS" ? "cse" : programId === "CS_AI" ? "cse-ai" : "er"}/${semesterId}/${subjectSlug}`})); } catch {}
     try { setProgress(JSON.parse(localStorage.getItem(storageKey) || "{}")); } catch { setProgress({}); }
-  }, [programId, subjectCode, storageKey]);
+  }, [programId, subjectCode, subjectName, subjectSlug, semesterId, storageKey]);
   const generated = useMemo(() => version ? buildStudyPrompt({version, programId, semesterId, subjectCode, subjectName, mode, selectedModule:selected, concept, level, style, time, handover, nextTopic}) : "", [version, programId, semesterId, subjectCode, subjectName, mode, selected, concept, level, style, time, handover, nextTopic]);
   useEffect(() => { setEditedPrompt(null); setCopied(""); }, [generated]);
   const prompt = editedPrompt ?? generated;

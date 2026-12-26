@@ -16,21 +16,20 @@ const BRANCH_DESCRIPTIONS: Record<ProgramId, string> = {
 
 export default function BranchPicker() {
   const router = useRouter();
-  const [active, setActive] = useState<ProgramId>("ER");
+  const [active, setActive] = useState<ProgramId | null>(null);
 
   useEffect(() => {
-    const stored = normalizeProgramId(localStorage.getItem(STORAGE_KEY));
-    if (stored) setActive(stored);
+    try { const stored = localStorage.getItem(STORAGE_KEY); if (stored) setActive(normalizeProgramId(stored)); } catch {}
   }, []);
 
   function choose(id: ProgramId) {
     setActive(id);
-    localStorage.setItem(STORAGE_KEY, id);
+    try { localStorage.setItem(STORAGE_KEY, id); } catch {}
     router.push(programUrl(id));
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 gap-2">
       {PROGRAM_OPTIONS.map((p) => {
         const isActive = active === p.id;
         return (
@@ -38,7 +37,7 @@ export default function BranchPicker() {
              key={p.id}
              type="button"
              onClick={() => choose(p.id)}
-             className={`card p-6 text-left flex flex-col gap-3 transition-all hover:border-signal/50 hover:shadow-lg hover:shadow-signal/5 group ${
+             className={`card p-4 text-left flex flex-col gap-2 transition-all hover:border-signal/50 group ${
                isActive ? "border-signal/60 bg-signal/5 shadow-md shadow-signal/10" : ""
              }`}
            >

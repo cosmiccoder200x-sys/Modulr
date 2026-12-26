@@ -1,131 +1,26 @@
 import Link from "next/link";
 import SemesterExplorer from "@/components/SemesterExplorer";
 import PaletteButton from "@/components/PaletteButton";
-import BranchSelect from "@/components/navigation/BranchSelect";
 import BranchPicker from "@/components/BranchPicker";
-import HomeStudyStatus from "@/components/mastery/HomeStudyStatus";
-
-import { semesters } from "@/lib/content";
-import { BRANCH_RANGE, PRODUCT_NAME } from "@/lib/branch";
+import RecentStudy from "@/components/RecentStudy";
 
 export default function HomePage() {
-  return (
-    <main className="max-w-4xl mx-auto py-4 space-y-12">
-      {/* Hero — editorial greeting */}
-      <section className="space-y-6 relative">
-        <div className="space-y-3">
-          <div className="eyebrow flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-signal animate-pulse" />
-            {PRODUCT_NAME} · {BRANCH_RANGE}
-          </div>
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-ink-hi leading-[1.1] tracking-tight max-w-3xl">
-            Your syllabus. <span className="text-signal">A better way to learn.</span>
-          </h1>
-          <p className="text-base sm:text-lg text-ink-lo leading-relaxed max-w-2xl font-light">
-            Turn your syllabus into a study prompt that helps you learn, practise, and revise one topic at a time.
-          </p>
-          <Link href="/syllabus" className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-signal px-6 py-3 font-semibold text-bg">Choose your subject →</Link>
-          <BranchSelect />
-        </div>
-
-        {/* Search & Planner Widget Deck */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-          {/* Search / Command Bar */}
-          <div className="card p-5 space-y-3 flex flex-col justify-between">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-[10px] font-mono text-signal uppercase tracking-wider">
-                <span>⌘ Command Palette</span>
-              </div>
-              <p className="text-xs text-ink-lo">Instant access to subjects, modules, topics, and formulas.</p>
-            </div>
-            <PaletteButton label="Search subjects, topics, formulas..." large />
-          </div>
-
-          <div className="card p-5 space-y-3 flex flex-col justify-between">
-            <div><div className="eyebrow text-signal">Start studying</div><p className="text-sm text-ink-lo mt-2">Choose a subject to generate a personalised prompt from its syllabus.</p></div>
-            <Link href="/syllabus" className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-signal px-4 py-2 font-semibold text-bg">Choose your subject →</Link>
-          </div>
-        </div>
-
-        {/* Action tags */}
-        <div className="flex flex-wrap gap-2 pt-2">
-          <a
-            href="#current-semester"
-            className="font-mono text-[11px] uppercase tracking-wider px-4 py-2 rounded-full bg-signal text-white hover:bg-signal-dim transition-all shadow-sm"
-          >
-            Explore Syllabus
-          </a>
-        </div>
-      </section>
-
-      {/* Choose your branch */}
-      <section className="space-y-6 pt-4">
-        <div className="flex items-baseline justify-between gap-3 flex-wrap">
-          <div className="flex items-baseline gap-3">
-            <span className="eyebrow text-ink-hi">Your Branch</span>
-          </div>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-            ER · CS · CS-AI
-          </span>
-        </div>
-        <BranchPicker />
-      </section>
-
-      {/* How it works — editorial cards */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          { title: "Choose", body: "Pick your branch, semester, and subject." },
-          { title: "Generate", body: "Build a prompt using the syllabus and your learning goals." },
-          { title: "Learn", body: "Paste it into your preferred AI assistant and study interactively." },
-          { title: "Track", body: "Mark topics as you progress and return whenever you need." },
-        ].map((s, i) => (
-          <div key={s.title} className="card p-5 flex flex-col gap-2 relative group overflow-hidden">
-            <div className="absolute top-0 left-0 w-1 h-full bg-bg-border group-hover:bg-signal transition-all" />
-            <span className="font-mono text-[10px] text-signal font-bold">{String(i + 1).padStart(2, "0")}</span>
-            <span className="font-display font-bold text-base text-ink-hi tracking-wide">{s.title}</span>
-            <span className="text-xs text-ink-lo leading-relaxed font-light">{s.body}</span>
-          </div>
-        ))}
-      </section>
-
-      {/* Current semester */}
-      <section id="current-semester" className="scroll-mt-20 space-y-6 pt-4">
-        <div className="flex items-baseline justify-between gap-3 flex-wrap border-b border-bg-border/40 pb-3">
-          <div className="flex items-baseline gap-3">
-            <span className="eyebrow text-ink-hi">Browse subjects</span>
-          </div>
-          <Link href="/syllabus" className="font-mono text-[11px] text-signal hover:text-signal-dim transition-colors uppercase tracking-wider">
-            Open Syllabus →
-          </Link>
-        </div>
-        <SemesterExplorer initialSemester="s3" />
-      </section>
-
-      {/* Study status / journey */}
-      <div className="pt-2">
-        <HomeStudyStatus />
+  return <main className="mx-auto max-w-6xl space-y-10 pb-10 sm:space-y-14">
+    <section className="terminal-hero relative overflow-hidden border-b border-bg-border pb-10 pt-3 sm:pb-14 sm:pt-8">
+      <div className="relative z-10 max-w-2xl space-y-5">
+        <p className="terminal-kicker"><span className="inline-block h-2.5 w-2.5 bg-signal" /> The learning terminal</p>
+        <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-ink-hi sm:text-6xl">Your syllabus,<br /><span className="terminal-highlight">made actionable.</span></h1>
+        <p className="max-w-xl text-base leading-relaxed text-ink-lo sm:text-lg">Turn your syllabus into focused study prompts, tailored to your subject and learning goal.</p>
+        <div className="flex flex-wrap items-center gap-4 pt-1"><Link href="/syllabus" className="terminal-primary inline-flex min-h-[48px] items-center justify-center px-6 py-3 text-sm font-bold"><span aria-hidden="true" className="mr-3 text-lg">+</span> Choose a subject <span aria-hidden="true" className="ml-5">→</span></Link><a href="#how-it-works" className="text-sm font-medium text-ink-lo underline underline-offset-4 hover:text-signal">How it works</a></div>
       </div>
-
-      {/* All semesters */}
-      <section className="space-y-6 pt-2">
-        <h2 className="font-display font-bold text-xl text-ink-hi tracking-wide">All Semesters</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {semesters.map((s) => (
-            <Link
-              key={s.id}
-              href={`/${s.id}`}
-              className="card p-4 flex flex-col gap-1.5 hover:border-signal/50 hover:bg-bg-raised/40 transition-all group rounded-xl"
-            >
-              <span className="font-mono text-[9px] uppercase tracking-widest text-ink-lo group-hover:text-signal transition-colors">
-                {s.id.toUpperCase()}
-              </span>
-              <span className="font-display font-semibold text-sm text-ink-hi group-hover:text-signal transition-colors">
-                {s.label}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </main>
-  );
+      <div aria-hidden="true" className="terminal-art hidden lg:block"><span /><span /><span /><span /></div>
+    </section>
+    <section className="grid gap-5 lg:grid-cols-[1.25fr_1fr]" aria-label="Your study workspace">
+      <div className="terminal-panel p-5 sm:p-6"><div className="terminal-panel-header"><div><p className="terminal-kicker">01 / Your courses</p><h2 className="mt-2 font-display text-2xl font-bold text-ink-hi">Syllabus map</h2></div><Link href="/syllabus" className="text-sm font-semibold text-signal">View all →</Link></div><p className="mt-4 text-sm text-ink-lo">Choose your branch to explore its semesters and subjects.</p><div className="mt-4"><BranchPicker /></div></div>
+      <div className="terminal-panel p-5 sm:p-6"><div className="terminal-panel-header"><div><p className="terminal-kicker">02 / Your progress</p><h2 className="mt-2 font-display text-2xl font-bold text-ink-hi">Continue studying</h2></div></div><RecentStudy /></div>
+    </section>
+    <section id="current-semester" className="scroll-mt-20 space-y-5"><div className="terminal-panel-header"><div><p className="terminal-kicker">Explore</p><h2 className="mt-2 font-display text-2xl font-bold text-ink-hi">Browse subjects</h2></div><Link href="/syllabus" className="text-sm font-semibold text-signal">All semesters →</Link></div><SemesterExplorer initialSemester="s3" /></section>
+    <section id="how-it-works" className="scroll-mt-20 border-t border-bg-border pt-6"><p className="terminal-kicker">A simple process</p><h2 className="mt-2 font-display text-2xl font-bold text-ink-hi">From syllabus to study prompt.</h2><div className="mt-5 grid gap-0 sm:grid-cols-3">{[{n:"01",title:"Choose a subject",body:"Find your branch, semester and syllabus."},{n:"02",title:"Choose your goal",body:"Learn a module, practise, or revise."},{n:"03",title:"Copy and study",body:"Use your prompt with an AI assistant."}].map(x=><div key={x.n} className="border-t border-bg-border py-5 sm:pr-6"><span className="font-mono text-sm font-bold text-signal">{x.n}</span><h3 className="mt-2 font-display text-lg font-bold text-ink-hi">{x.title}</h3><p className="mt-1 text-sm text-ink-lo">{x.body}</p></div>)}</div></section>
+    <section className="border-t border-bg-border pt-6"><p className="mb-3 text-sm text-ink-lo">Looking for something specific?</p><PaletteButton label="Search subjects, topics, formulas..." large /></section>
+  </main>;
 }
